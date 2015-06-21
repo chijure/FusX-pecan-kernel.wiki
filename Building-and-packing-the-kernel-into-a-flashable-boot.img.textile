@@ -1,0 +1,31 @@
+First of all, you **must** use a Linux system / virtual machine (Ubuntu recommended) in order to build & pack this kernel. It's just way too complicated to do this in a Windows system (don't know about Mac OS X...).
+
+Boot into your Ubuntu install and open a terminal. Run the following commands.
+
+*  Create the folders we will be working on:
+<pre><code>mkdir -p ~/android/{kernel,toolchain}
+</code></pre>    
+
+* Install the tools needed to download the kernel source from my github repo and compile it:
+   
+
+ <pre><code>sudo apt-get install build-essential git</code></pre>
+
+* Inside the toolchain folder, download Android NDK and extract it:
+
+ <pre><code>cd ~/android/toolchain
+  wget "http://dl.google.com/android/ndk/android-ndk-r5c-linux-x86.tar.bz2"
+  tar xvjf android-ndk-r5c-linux-x86.tar.bz2</code></pre>
+
+* Download the kernel source from my github repo into the kernel folder:
+<pre><code>cd ~/android/kernel
+git clone https://github.com/chijure/FusX-pecan-kernel.git</code></pre>
+
+* Enter the kernel_lge_p350 folder (the one with the sources), copy configuration and start compiling! On my Intel Pentium 4  this takes about 45 minutes.
+<pre><code>cd kernel_huawei_u8220
+cp arch/arm/configs/fusx_kernel_defconfig .config
+make -j4 ARCH=arm CROSS_COMPILE=${HOME}/android/toolchain/android-ndk-r5c/toolchains/arm-eabi-4.4.0/prebuilt/linux-x86/bin/arm-eabi-</code></pre>
+
+*Note:* The -j flag sets the number of parallel compiling processes. I recommend it to be 2x your logical CPU cores (i.e. HyperThreading counts).
+
+
